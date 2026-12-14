@@ -229,6 +229,10 @@ class Handler(BaseHTTPRequestHandler):
             if op=='health': out={'state':'READY','version':VERSION,'engine':'DBOS','port':PORT,'patch':PATCH}
             elif op=='routes' and admin:
                 out={'state':'READY','eligible':['/'.join(r) for r in runtime.candidates('public')],**runtime.route_diagnostics()}
+            elif op=='memory_query':
+                from .central_memory import query
+                if set(d)-{'op','query','limit','answer'}:raise core.InputError('Invalid memory request')
+                out=query(core.ROOT,d.get('query'),d.get('limit',12),d.get('answer',False))
             elif op=='graph_lookup':
                 req=core.normalize('Graph navigation',d.get('source'),'private')
                 out=graph_slice.lookup(req,d.get('symbol'))

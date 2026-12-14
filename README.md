@@ -12,6 +12,12 @@ CG MCP Cloud is a self-hosted Model Context Protocol (MCP) gateway designed to c
 - Keep credentials and deployment-specific data outside the public source tree.
 - Provide a foundation for integrations, testing, and community contributions.
 
+## Central and project memory
+
+The open-source snapshot includes indexed central memory, an authenticated MCP memory query endpoint, project graph memory, and a stateless AI Worker client. The worker can query the configured central memory over HTTPS without keeping a local copy or silently falling back to another service.
+
+For the worker, configure its local runtime directory with `central-memory.json` (HTTPS URL ending in `/memory/query`, and an absolute `ca_file` path for a private-IP endpoint with a trusted CA) and the separate `central-memory.token` file. The example public service hostname in the source is deliberately non-resolving; configure an approved private-IP deployment with TLS instead, including its allowed Host value in the server endpoint configuration. Do not commit these files, live memory indexes, project graphs, or credentials.
+
 ## Contributing
 
 We welcome reproducible bug reports, integration proposals, documentation improvements, and pull requests. Please use synthetic examples and never include real credentials, addresses, device inventories, or private logs.
@@ -24,7 +30,7 @@ Deploy only on infrastructure you own or are authorized to administer. Review th
 
 CG MCP Cloud — самостоятельно развёртываемый MCP-шлюз, связывающий ИИ-ассистентов и программных агентов с разрешёнными компьютерами и серверами. Основная идея — автоматизация инфраструктуры под контролем владельца, с управляемыми разрешениями и без передачи закрытых данных в публичный репозиторий.
 
-Проект открыт для обсуждения архитектуры, исправлений, новых интеграций и совместного развития.
+Проект открыт для обсуждения архитектуры, исправлений, новых интеграций и совместного развития. В исходники включены центральная память, индекс, MCP-запросы к памяти, память графов проектов и отдельный клиент AI Worker. Содержимое памяти и закрытые настройки не публикуются.
 
 ## Initial public source release
 

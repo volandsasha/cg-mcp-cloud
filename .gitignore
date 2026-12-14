@@ -16,3 +16,7 @@ known_hosts.local
 dist/
 build/
 *.exe
+
+# Operator-provided central memory credentials and configuration
+central-memory.json
+central-memory.token

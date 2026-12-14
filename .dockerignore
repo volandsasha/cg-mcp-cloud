@@ -7,3 +7,6 @@
 **/data
 **/state
 **/secrets
+
+**/central-memory.json
+**/central-memory.token
