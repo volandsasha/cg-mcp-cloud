@@ -26,9 +26,9 @@ CG MCP Cloud — самостоятельно развёртываемый MCP-�
 
 Проект открыт для обсуждения архитектуры, исправлений, новых интеграций и совместного развития.
 
-## Initial public source release (pending)
+## Initial public source release
 
-The public source snapshot is being prepared for community review and collaboration; the files described below are not yet published. It is not a preconfigured production installation. All deployed credentials, private endpoint settings, and device inventories are intentionally absent. Local worker routes are disabled by default; configure them explicitly for your own environment.
+This is a sanitized source snapshot for community review and collaboration, not a preconfigured production installation. All deployed credentials, private endpoint settings, and device inventories are intentionally absent. Local worker routes are disabled by default; configure them explicitly for your own environment.
 
 Build the two server images from the repository root:
 
